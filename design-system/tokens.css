@@ -1,0 +1,234 @@
+/* ==========================================================================
+   PROBILIAR · Sistema de diseño · Tokens
+   Derivado de: assets/Logos/Probiliar_código de colores.pdf
+   Colores oficiales: #3e8233 (verde) · #9ac220 (verde lima) · #010101 (negro)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap");
+
+:root {
+  /* ---------- Colores de marca (oficiales) ---------- */
+  --pb-green:        #3e8233;  /* "pro" + casa derecha + hoja */
+  --pb-lime:         #9ac220;  /* casa izquierda + hoja */
+  --pb-black:        #010101;  /* "biliar" + "inmobiliaria" */
+
+  /* ---------- Escala verde (derivada de #3e8233) ---------- */
+  --pb-green-50:  #f1f7ef;
+  --pb-green-100: #dcebd7;
+  --pb-green-200: #b6d6ad;
+  --pb-green-300: #87ba7b;
+  --pb-green-400: #5c9c4f;
+  --pb-green-500: #3e8233;  /* oficial */
+  --pb-green-600: #356f2c;
+  --pb-green-700: #2f6527;
+  --pb-green-800: #234c1e;
+  --pb-green-900: #173315;
+
+  /* ---------- Escala lima (derivada de #9ac220) ---------- */
+  --pb-lime-50:  #f6faea;
+  --pb-lime-100: #ebf4cc;
+  --pb-lime-200: #d6e999;
+  --pb-lime-300: #bfdb63;
+  --pb-lime-400: #a9cd3a;
+  --pb-lime-500: #9ac220;   /* oficial */
+  --pb-lime-600: #7fa11a;
+  --pb-lime-700: #5a7812;   /* lima apta para texto sobre blanco (5.1:1) */
+
+  /* ---------- Neutros (cálidos, acompañan renders de arquitectura) ---------- */
+  --pb-white:     #ffffff;
+  --pb-stone-50:  #fafaf7;
+  --pb-stone-100: #f3f2ed;
+  --pb-stone-200: #e5e3db;
+  --pb-stone-300: #cfccc1;
+  --pb-stone-400: #a3a093;
+  --pb-stone-500: #77746a;
+  --pb-stone-600: #57554d;
+  --pb-stone-700: #3d3b36;
+  --pb-stone-800: #24231f;
+  --pb-stone-900: #010101;  /* = negro oficial */
+
+  /* ---------- Estados ---------- */
+  --pb-success: #3e8233;
+  --pb-warning: #c98a12;
+  --pb-danger:  #b93a2c;
+  --pb-info:    #2f6f8f;
+
+  /* ---------- Roles semánticos ---------- */
+  --color-bg:            var(--pb-white);
+  --color-bg-alt:        var(--pb-stone-50);
+  --color-surface:       var(--pb-white);
+  --color-surface-brand: var(--pb-green-50);
+  --color-surface-dark:  var(--pb-green-900);
+  --color-text:          var(--pb-black);
+  --color-text-muted:    var(--pb-stone-600);
+  --color-text-inverse:  var(--pb-white);
+  --color-heading:       var(--pb-black);
+  --color-brand:         var(--pb-green);
+  --color-accent:        var(--pb-lime);
+  --color-link:          var(--pb-green-700);
+  --color-link-hover:    var(--pb-green-800);
+  --color-border:        var(--pb-stone-200);
+  --color-border-strong: var(--pb-stone-300);
+  --color-focus:         var(--pb-lime-500);
+
+  /* ---------- Tipografía ----------
+     Display: Comfortaa → redondeada y geométrica como el logotipo "probiliar"
+     Texto:   Nunito Sans → legible, terminaciones suaves, combina con Comfortaa
+     Lujo (sub-marca de proyectos, ej. Edificio Gales): Cormorant Garamond */
+  --font-display: "Comfortaa", "Varela Round", system-ui, sans-serif;
+  --font-body:    "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --font-luxury:  "Cormorant Garamond", "Cormorant", Georgia, serif;
+
+  --fs-xs:   0.75rem;   /* 12 */
+  --fs-sm:   0.875rem;  /* 14 */
+  --fs-base: 1rem;      /* 16 */
+  --fs-lg:   1.125rem;  /* 18 */
+  --fs-xl:   1.25rem;   /* 20 */
+  --fs-2xl:  1.5rem;    /* 24 */
+  --fs-3xl:  clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);  /* 28–36 */
+  --fs-4xl:  clamp(2.25rem, 1.7rem + 2vw, 3rem);       /* 36–48 */
+  --fs-5xl:  clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem);   /* 44–72 hero */
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+
+  /* Espaciado de letras: "inmobiliaria" del logo va muy espaciado */
+  --ls-tight: -0.01em;
+  --ls-normal: 0;
+  --ls-wide: 0.08em;
+  --ls-eyebrow: 0.32em;
+
+  /* ---------- Espaciado (base 4px) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+
+  --container-max: 1240px;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+  --section-pad:   clamp(3.5rem, 8vw, 7rem);
+
+  /* ---------- Radios: trazos redondeados del logo ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras (tinte verde muy sutil) ---------- */
+  --shadow-sm: 0 1px 2px rgba(23, 51, 21, 0.06), 0 1px 3px rgba(23, 51, 21, 0.08);
+  --shadow-md: 0 4px 12px rgba(23, 51, 21, 0.08), 0 2px 4px rgba(23, 51, 21, 0.06);
+  --shadow-lg: 0 16px 40px rgba(23, 51, 21, 0.12), 0 4px 10px rgba(23, 51, 21, 0.06);
+
+  /* ---------- Movimiento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+
+  /* ---------- Gradiente de marca (casa lima → casa verde) ---------- */
+  --gradient-brand: linear-gradient(135deg, var(--pb-lime-500) 0%, var(--pb-green-500) 100%);
+  --gradient-overlay: linear-gradient(180deg, rgba(1,1,1,0) 40%, rgba(1,1,1,0.65) 100%);
+}
+
+/* ==========================================================================
+   Componentes base
+   ========================================================================== */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, .pb-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--color-heading);
+}
+
+.pb-eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: lowercase;
+  color: var(--color-brand);
+}
+
+/* Botones */
+.pb-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-sm);
+  padding: 0.85rem 1.6rem; border-radius: var(--radius-pill);
+  border: 2px solid transparent; cursor: pointer; text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+.pb-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.pb-btn:active { transform: translateY(1px); }
+.pb-btn--primary   { background: var(--pb-green-500); color: var(--pb-white); }
+.pb-btn--primary:hover { background: var(--pb-green-700); }
+.pb-btn--accent    { background: var(--pb-lime-500); color: var(--pb-black); }
+.pb-btn--accent:hover  { background: var(--pb-lime-400); }
+.pb-btn--outline   { background: transparent; color: var(--pb-green-700); border-color: var(--pb-green-500); }
+.pb-btn--outline:hover { background: var(--pb-green-50); }
+.pb-btn--ghost-light { background: transparent; color: var(--pb-white); border-color: rgba(255,255,255,.7); }
+.pb-btn--ghost-light:hover { background: rgba(255,255,255,.12); }
+
+/* Etiquetas / estado del proyecto */
+.pb-badge {
+  display: inline-block; font-family: var(--font-display); font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); letter-spacing: 0.02em;
+}
+.pb-badge--preventa     { background: var(--pb-lime-500); color: var(--pb-black); }
+.pb-badge--construccion { background: var(--pb-green-500); color: var(--pb-white); }
+.pb-badge--entrega      { background: var(--pb-black); color: var(--pb-white); }
+.pb-badge--vendido      { background: var(--pb-stone-200); color: var(--pb-stone-600); }
+
+/* Tarjeta de propiedad */
+.pb-card {
+  background: var(--color-surface); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--color-border);
+  transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.pb-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.pb-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.pb-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pb-card__media .pb-badge { position: absolute; top: var(--space-4); left: var(--space-4); }
+.pb-card__body { padding: var(--space-5); }
+.pb-card__title { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-bold); margin: 0 0 var(--space-1); }
+.pb-card__meta { color: var(--color-text-muted); font-size: var(--fs-sm); margin: 0 0 var(--space-4); }
+.pb-card__specs { display: flex; gap: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--fs-sm); color: var(--pb-stone-700); }
+.pb-card__price { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--pb-green-700); font-size: var(--fs-lg); }
+
+/* Formularios */
+.pb-field { display: grid; gap: var(--space-2); }
+.pb-label { font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+.pb-input {
+  font: inherit; padding: 0.8rem 1rem; border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong); background: var(--pb-white); color: var(--color-text);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.pb-input:focus { outline: none; border-color: var(--pb-green-500); box-shadow: 0 0 0 4px rgba(154, 194, 32, 0.3); }
+
+/* Sub-marca de proyecto de lujo (ej. Edificio Gales) */
+.pb-luxury-title {
+  font-family: var(--font-luxury); font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.12em; line-height: 1.05;
+}
+.pb-luxury-sub { font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6em; font-size: var(--fs-xs); }

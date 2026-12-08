@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probiliar · Sistema de diseño</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; background: var(--color-bg-alt); }
+  .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-pad); }
+  header.top { background: var(--pb-white); border-bottom: 1px solid var(--color-border); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-4); }
+  header.top img { height: 56px; }
+  nav a { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); color: var(--pb-stone-700); text-decoration: none; margin-left: var(--space-5); }
+  nav a:hover { color: var(--pb-green-500); }
+  section { padding-block: var(--space-8); border-bottom: 1px solid var(--color-border); }
+  h2.sec { font-size: var(--fs-3xl); margin: var(--space-2) 0 var(--space-6); }
+  .grid { display: grid; gap: var(--space-5); }
+  .g3 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .swatch { background: var(--pb-white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .swatch .chip { height: 120px; }
+  .swatch .info { padding: var(--space-4); font-size: var(--fs-sm); }
+  .swatch .info b { font-family: var(--font-display); display: block; font-size: var(--fs-base); }
+  .scale { display: flex; border-radius: var(--radius-md); overflow: hidden; margin-bottom: var(--space-3); }
+  .scale div { flex: 1; height: 64px; font-size: 11px; display: flex; align-items: flex-end; padding: 6px; font-family: var(--font-body); font-weight: 600; }
+  .type-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-5); align-items: baseline; padding-block: var(--space-4); border-bottom: 1px dashed var(--color-border); }
+  .type-row small { color: var(--color-text-muted); font-size: var(--fs-xs); }
+  .space-row { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-2); font-size: var(--fs-sm); }
+  .space-row span:first-child { width: 90px; color: var(--color-text-muted); }
+  .space-bar { height: 16px; background: var(--gradient-brand); border-radius: 4px; }
+  .hero { position: relative; min-height: 520px; border-radius: var(--radius-xl); overflow: hidden; display: flex; align-items: flex-end; color: var(--pb-white); background: var(--pb-green-900) center/cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: var(--gradient-overlay); }
+  .hero .content { position: relative; z-index: 1; padding: var(--space-8); max-width: 640px; }
+  .hero h1 { color: var(--pb-white); font-size: var(--fs-5xl); margin: var(--space-3) 0 var(--space-4); }
+  .hero .pb-eyebrow { color: var(--pb-lime-400); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .dark { background: var(--pb-green-900); padding: var(--space-5); border-radius: var(--radius-lg); }
+  .gales { background: var(--pb-black); color: var(--pb-white); border-radius: var(--radius-xl); padding: var(--space-8); text-align: center; }
+  .gales .pb-luxury-title { font-size: var(--fs-5xl); margin: 0; }
+  .gales hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, #fff, transparent); margin: var(--space-4) auto; max-width: 520px; }
+  .rule { background: var(--pb-white); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+  .rule h3 { font-size: var(--fs-lg); margin-top: 0; }
+  .ok { color: var(--pb-green-700); font-weight: 700; } .no { color: var(--pb-danger); font-weight: 700; }
+  code { background: var(--pb-stone-100); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+  footer { background: var(--pb-black); color: var(--pb-stone-300); padding-block: var(--space-7); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="../assets/Logos/261208_Logo%20Probiliar.png" alt="Probiliar inmobiliaria">
+  <nav><a href="#color">Color</a><a href="#tipo">Tipografía</a><a href="#espacio">Espaciado</a><a href="#comp">Componentes</a><a href="#uso">Uso</a></nav>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <div class="hero" style="background-image:url('img/hero.jpg')">
+    <div class="content">
+      <span class="pb-eyebrow">sistema de diseño · v1.0</span>
+      <h1>Construimos hogares que crecen contigo</h1>
+      <p style="font-size:var(--fs-lg);opacity:.9">Paleta, tipografía y componentes derivados del logotipo de Probiliar para la web de proyectos inmobiliarios.</p>
+      <div class="row" style="margin-top:var(--space-5)">
+        <a class="pb-btn pb-btn--accent" href="#comp">Ver proyectos</a>
+        <a class="pb-btn pb-btn--ghost-light" href="#uso">Agenda una visita</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="color"><div class="wrap">
+  <span class="pb-eyebrow">01 · color</span>
+  <h2 class="sec">Colores de marca</h2>
+  <div class="grid g3">
+    <div class="swatch"><div class="chip" style="background:var(--pb-green)"></div><div class="info"><b>Verde Probiliar</b>#3e8233 · <code>--pb-green</code><br>Color principal. Botones, títulos de marca, precios. Texto sobre blanco: 4.7:1 (AA).</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--pb-lime)"></div><div class="info"><b>Verde Lima</b>#9ac220 · <code>--pb-lime</code><br>Acento. Llamados a la acción, etiquetas, foco. Usar con texto negro (10:1). No usar como texto sobre blanco.</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--pb-black)"></div><div class="info"><b>Negro</b>#010101 · <code>--pb-black</code><br>Texto principal, footer y sub-marcas de lujo.</div></div>
+  </div>
+
+  <h3 style="margin-top:var(--space-7)">Escalas derivadas</h3>
+  <div class="scale">
+    <div style="background:var(--pb-green-50)">50</div><div style="background:var(--pb-green-100)">100</div><div style="background:var(--pb-green-200)">200</div><div style="background:var(--pb-green-300)">300</div><div style="background:var(--pb-green-400);color:#fff">400</div><div style="background:var(--pb-green-500);color:#fff">500 ★</div><div style="background:var(--pb-green-600);color:#fff">600</div><div style="background:var(--pb-green-700);color:#fff">700</div><div style="background:var(--pb-green-800);color:#fff">800</div><div style="background:var(--pb-green-900);color:#fff">900</div>
+  </div>
+  <div class="scale">
+    <div style="background:var(--pb-lime-50)">50</div><div style="background:var(--pb-lime-100)">100</div><div style="background:var(--pb-lime-200)">200</div><div style="background:var(--pb-lime-300)">300</div><div style="background:var(--pb-lime-400)">400</div><div style="background:var(--pb-lime-500)">500 ★</div><div style="background:var(--pb-lime-600);color:#fff">600</div><div style="background:var(--pb-lime-700);color:#fff">700</div>
+  </div>
+  <div class="scale">
+    <div style="background:var(--pb-stone-50)">50</div><div style="background:var(--pb-stone-100)">100</div><div style="background:var(--pb-stone-200)">200</div><div style="background:var(--pb-stone-300)">300</div><div style="background:var(--pb-stone-400)">400</div><div style="background:var(--pb-stone-500);color:#fff">500</div><div style="background:var(--pb-stone-600);color:#fff">600</div><div style="background:var(--pb-stone-700);color:#fff">700</div><div style="background:var(--pb-stone-800);color:#fff">800</div><div style="background:var(--pb-stone-900);color:#fff">900</div>
+  </div>
+  <p style="color:var(--color-text-muted);font-size:var(--fs-sm)">Gradiente de marca (casa lima → casa verde):</p>
+  <div style="height:56px;border-radius:var(--radius-md);background:var(--gradient-brand)"></div>
+</div></section>
+
+<section id="tipo"><div class="wrap">
+  <span class="pb-eyebrow">02 · tipografía</span>
+  <h2 class="sec">Tipografía</h2>
+  <p style="max-width:720px">El logotipo usa letras geométricas de trazo redondeado. <b>Comfortaa</b> replica ese carácter para títulos; <b>Nunito Sans</b> mantiene la suavidad en textos largos. Para proyectos de lujo como Edificio Gales se usa <b>Cormorant Garamond</b>, una serif clásica cercana a su logotipo.</p>
+  <div class="type-row"><small>Display / 5xl<br>Comfortaa 700</small><div class="pb-display" style="font-size:var(--fs-5xl)">probiliar</div></div>
+  <div class="type-row"><small>H1 / 4xl</small><h1 style="font-size:var(--fs-4xl);margin:0">Tu nuevo departamento</h1></div>
+  <div class="type-row"><small>H2 / 3xl</small><h2 style="font-size:var(--fs-3xl);margin:0">Proyectos en construcción</h2></div>
+  <div class="type-row"><small>H3 / 2xl</small><h3 style="font-size:var(--fs-2xl);margin:0">Departamento 204 · 3 habitaciones</h3></div>
+  <div class="type-row"><small>Eyebrow<br>espaciado como "inmobiliaria"</small><span class="pb-eyebrow">inmobiliaria</span></div>
+  <div class="type-row"><small>Cuerpo / base<br>Nunito Sans 400</small><p style="margin:0">Áreas sociales amplias, cocina abierta y acabados de primera. Cada proyecto se diseña pensando en la luz natural, la ventilación y los espacios verdes.</p></div>
+  <div class="type-row"><small>Pequeño / sm</small><p style="margin:0;font-size:var(--fs-sm);color:var(--color-text-muted)">Precios referenciales sujetos a cambio sin previo aviso.</p></div>
+  <div class="type-row"><small>Lujo<br>Cormorant Garamond</small><div class="pb-luxury-title" style="font-size:var(--fs-4xl)">Gales</div></div>
+</div></section>
+
+<section id="espacio"><div class="wrap">
+  <span class="pb-eyebrow">03 · espaciado, radios y sombras</span>
+  <h2 class="sec">Espaciado (base 4 px)</h2>
+  <div class="space-row"><span>space-1 · 4</span><div class="space-bar" style="width:4px"></div></div>
+  <div class="space-row"><span>space-2 · 8</span><div class="space-bar" style="width:8px"></div></div>
+  <div class="space-row"><span>space-3 · 12</span><div class="space-bar" style="width:12px"></div></div>
+  <div class="space-row"><span>space-4 · 16</span><div class="space-bar" style="width:16px"></div></div>
+  <div class="space-row"><span>space-5 · 24</span><div class="space-bar" style="width:24px"></div></div>
+  <div class="space-row"><span>space-6 · 32</span><div class="space-bar" style="width:32px"></div></div>
+  <div class="space-row"><span>space-7 · 48</span><div class="space-bar" style="width:48px"></div></div>
+  <div class="space-row"><span>space-8 · 64</span><div class="space-bar" style="width:64px"></div></div>
+  <div class="space-row"><span>space-9 · 96</span><div class="space-bar" style="width:96px"></div></div>
+  <div class="space-row"><span>space-10 · 128</span><div class="space-bar" style="width:128px"></div></div>
+
+  <h3 style="margin-top:var(--space-7)">Radios redondeados, como los trazos del logo</h3>
+  <div class="row">
+    <div style="width:110px;height:80px;background:var(--pb-green-100);border-radius:var(--radius-sm);display:grid;place-items:center;font-size:12px">sm · 6</div>
+    <div style="width:110px;height:80px;background:var(--pb-green-100);border-radius:var(--radius-md);display:grid;place-items:center;font-size:12px">md · 12</div>
+    <div style="width:110px;height:80px;background:var(--pb-green-100);border-radius:var(--radius-lg);display:grid;place-items:center;font-size:12px">lg · 20</div>
+    <div style="width:110px;height:80px;background:var(--pb-green-100);border-radius:var(--radius-xl);display:grid;place-items:center;font-size:12px">xl · 32</div>
+    <div style="width:160px;height:48px;background:var(--pb-green-100);border-radius:var(--radius-pill);display:grid;place-items:center;font-size:12px">pill</div>
+  </div>
+  <h3 style="margin-top:var(--space-7)">Sombras</h3>
+  <div class="row">
+    <div style="width:180px;height:90px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:grid;place-items:center">shadow-sm</div>
+    <div style="width:180px;height:90px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);display:grid;place-items:center">shadow-md</div>
+    <div style="width:180px;height:90px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:grid;place-items:center">shadow-lg</div>
+  </div>
+</div></section>
+
+<section id="comp"><div class="wrap">
+  <span class="pb-eyebrow">04 · componentes</span>
+  <h2 class="sec">Componentes</h2>
+
+  <h3>Botones</h3>
+  <div class="row">
+    <button class="pb-btn pb-btn--primary">Cotizar ahora</button>
+    <button class="pb-btn pb-btn--accent">Ver proyecto</button>
+    <button class="pb-btn pb-btn--outline">Descargar planos</button>
+    <span class="dark"><button class="pb-btn pb-btn--ghost-light">Agenda una visita</button></span>
+  </div>
+
+  <h3 style="margin-top:var(--space-7)">Estado del proyecto</h3>
+  <div class="row">
+    <span class="pb-badge pb-badge--preventa">Preventa</span>
+    <span class="pb-badge pb-badge--construccion">En construcción</span>
+    <span class="pb-badge pb-badge--entrega">Entrega inmediata</span>
+    <span class="pb-badge pb-badge--vendido">Vendido</span>
+  </div>
+
+  <h3 style="margin-top:var(--space-7)">Tarjetas de propiedad</h3>
+  <div class="grid g3">
+    <article class="pb-card">
+      <div class="pb-card__media"><img src="img/dep204.jpg" alt="Área social departamento 204" loading="lazy"><span class="pb-badge pb-badge--construccion">En construcción</span></div>
+      <div class="pb-card__body"><h3 class="pb-card__title">Departamento 204</h3><p class="pb-card__meta">Edificio Gales</p><div class="pb-card__price">Desde $ —</div><div class="pb-card__specs"><span>3 hab.</span><span>2 baños</span><span>— m²</span></div></div>
+    </article>
+    <article class="pb-card">
+      <div class="pb-card__media"><img src="img/dep203.jpg" alt="Sala departamento 203" loading="lazy"><span class="pb-badge pb-badge--preventa">Preventa</span></div>
+      <div class="pb-card__body"><h3 class="pb-card__title">Departamento 203</h3><p class="pb-card__meta">Edificio Gales</p><div class="pb-card__price">Desde $ —</div><div class="pb-card__specs"><span>— hab.</span><span>— baños</span><span>— m²</span></div></div>
+    </article>
+    <article class="pb-card">
+      <div class="pb-card__media"><img src="img/dep205.jpg" alt="Área social departamento 205" loading="lazy"><span class="pb-badge pb-badge--entrega">Entrega inmediata</span></div>
+      <div class="pb-card__body"><h3 class="pb-card__title">Departamento 205</h3><p class="pb-card__meta">Edificio Gales</p><div class="pb-card__price">Desde $ —</div><div class="pb-card__specs"><span>— hab.</span><span>— baños</span><span>— m²</span></div></div>
+    </article>
+  </div>
+
+  <h3 style="margin-top:var(--space-7)">Formulario de contacto</h3>
+  <form class="grid" style="max-width:520px;background:#fff;padding:var(--space-6);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)" onsubmit="return false">
+    <div class="pb-field"><label class="pb-label" for="n">Nombre</label><input class="pb-input" id="n" placeholder="Tu nombre"></div>
+    <div class="pb-field"><label class="pb-label" for="t">Teléfono</label><input class="pb-input" id="t" placeholder="09 999 9999"></div>
+    <div class="pb-field"><label class="pb-label" for="p">Proyecto de interés</label><select class="pb-input" id="p"><option>Edificio Gales</option></select></div>
+    <button class="pb-btn pb-btn--primary" style="justify-self:start">Quiero información</button>
+  </form>
+
+  <h3 style="margin-top:var(--space-7)">Sub-marca de proyecto de lujo</h3>
+  <div class="gales">
+    <p class="pb-luxury-title">Gales</p><hr><p class="pb-luxury-sub">edificio</p>
+    <p style="margin-top:var(--space-6);color:var(--pb-stone-300)">Para páginas de proyecto: negro + blanco + serif clásica. El verde de Probiliar aparece solo como firma ("un proyecto de probiliar").</p>
+    <span class="pb-eyebrow" style="color:var(--pb-lime-400)">un proyecto de probiliar</span>
+  </div>
+</div></section>
+
+<section id="uso"><div class="wrap">
+  <span class="pb-eyebrow">05 · reglas de uso</span>
+  <h2 class="sec">Reglas de uso</h2>
+  <div class="grid g3">
+    <div class="rule"><h3>Proporción de color</h3><p>60 % blanco o piedra clara, 25 % negro (texto), 10 % verde, 5 % lima. Los renders son los protagonistas: el color de marca acompaña, no compite.</p></div>
+    <div class="rule"><h3>Contraste</h3><p><span class="ok">Sí:</span> texto verde #3e8233 o #2f6527 sobre blanco; texto negro sobre lima.<br><span class="no">No:</span> texto lima sobre blanco (2.1:1) ni texto blanco sobre lima.</p></div>
+    <div class="rule"><h3>Logo</h3><p>Usar sobre fondo blanco o muy claro. Área de protección mínima: la altura de la "o" alrededor del logo. Tamaño mínimo web: 120 px de ancho.</p></div>
+    <div class="rule"><h3>Fotografía</h3><p>Renders a pantalla completa con degradado negro inferior (<code>--gradient-overlay</code>) para texto blanco legible.</p></div>
+    <div class="rule"><h3>Minúsculas</h3><p>El logotipo va en minúsculas; los textos pequeños tipo "eyebrow" también, con espaciado amplio como "inmobiliaria".</p></div>
+    <div class="rule"><h3>Formas</h3><p>Esquinas redondeadas siempre (mínimo 6 px). Botones en forma de píldora, como los extremos redondeados de las letras del logo.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="pb-eyebrow" style="color:var(--pb-lime-400)">probiliar · inmobiliaria</span>
+  <p>Sistema de diseño v1.0 · Archivos: <code>tokens.css</code>, <code>tokens.json</code></p>
+</div></footer>
+</body>
+</html>

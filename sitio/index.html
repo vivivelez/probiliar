@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probiliar · Inmobiliaria en Cuenca, Ecuador</title>
+<meta name="claude:search" content="Sitio web informativo de Probiliar, inmobiliaria constructora en Cuenca, Ecuador. Abre con Edificio Gales a pantalla completa, sigue con su galería de renders exteriores y departamentos, luego otros proyectos como Condominio Santa Clara, nosotros y un formulario de contacto. Estilo de lujo en negro con serif para Gales y verde y lima de marca para el resto.">
+<meta name="description" content="Probiliar, inmobiliaria y constructora en Cuenca, Ecuador. Conoce Edificio Gales, nuestro proyecto actual, y nuestros otros proyectos como Condominio Santa Clara.">
+<meta property="og:title" content="Probiliar · Inmobiliaria en Cuenca">
+<meta property="og:description" content="Edificio Gales y otros proyectos inmobiliarios de Probiliar en Cuenca, Ecuador.">
+<meta property="og:image" content="img/gales-hero.jpg">
+<link rel="icon" href="img/logo-probiliar.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ Cabecera ============ -->
+<header class="site-header" id="top">
+  <div class="wrap nav-wrap">
+    <a href="#top" class="brand" aria-label="Probiliar, inicio">
+      <img src="img/logo-probiliar.png" alt="Probiliar inmobiliaria" width="160">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="nav">
+      <a href="#gales">Edificio Gales</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto" class="pb-btn pb-btn--primary nav-cta">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ Hero: Edificio Gales ============ -->
+<section class="hero" aria-label="Edificio Gales, proyecto actual">
+  <img class="hero__bg" src="img/gales-hero.jpg" alt="Render exterior de Edificio Gales, fachada de ladrillo con terrazas escalonadas y vegetación" fetchpriority="high">
+  <div class="hero__shade"></div>
+  <div class="wrap hero__content">
+    <span class="hero__tag">Proyecto actual</span>
+    <h1 class="sr-only">Edificio Gales</h1>
+    <img class="hero__logo" src="img/logo-gales-blanco.png" alt="Gales edificio" width="520">
+    <p class="hero__lead">Arquitectura en ladrillo, terrazas verdes y departamentos pensados para vivir con calma en Cuenca.</p>
+    <div class="hero__actions">
+      <a class="pb-btn pb-btn--accent" href="#gales">Conoce Gales</a>
+      <a class="pb-btn pb-btn--ghost-light" href="#contacto">Agenda una visita</a>
+    </div>
+    <span class="hero__sign">un proyecto de <b>probiliar</b></span>
+  </div>
+  <a href="#gales" class="hero__scroll" aria-label="Bajar a Edificio Gales"></a>
+</section>
+
+<!-- ============ Edificio Gales ============ -->
+<section class="gales" id="gales">
+  <div class="wrap">
+    <!-- Departamentos -->
+    <h3 class="gales__sub">Departamentos disponibles</h3>
+    <div class="deps">
+      <article class="dep">
+        <button class="dep__media g-item" data-full="img/dep203.jpg"><img src="img/dep203.jpg" alt="Departamento 203: sala" loading="lazy"></button>
+        <div class="dep__body"><h4>Departamento 203</h4><p>Sala</p></div>
+      </article>
+      <article class="dep">
+        <button class="dep__media g-item" data-full="img/dep204.jpg"><img src="img/dep204.jpg" alt="Departamento 204: área social" loading="lazy"></button>
+        <div class="dep__body"><h4>Departamento 204</h4><p>Área social, cocina-comedor y habitación máster</p>
+          <div class="dep__thumbs">
+            <button class="g-item" data-full="img/gales-dep204-cocina.jpg"><img src="img/gales-dep204-cocina.jpg" alt="Departamento 204: cocina y comedor" loading="lazy"></button>
+            <button class="g-item" data-full="img/gales-dep204-master.jpg"><img src="img/gales-dep204-master.jpg" alt="Departamento 204: habitación máster" loading="lazy"></button>
+          </div>
+        </div>
+      </article>
+      <article class="dep">
+        <button class="dep__media g-item" data-full="img/dep205.jpg"><img src="img/dep205.jpg" alt="Departamento 205: área social" loading="lazy"></button>
+        <div class="dep__body"><h4>Departamento 205</h4><p>Área social</p></div>
+      </article>
+    </div>
+
+    <!-- Galería exterior -->
+    <h3 class="gales__sub">Exteriores</h3>
+    <div class="gallery gallery--ext">
+      <button class="g-item g-item--wide" data-full="img/gales-ext-01.jpg"><img src="img/gales-ext-01.jpg" alt="Gales: vista exterior en esquina" loading="lazy"></button>
+      <button class="g-item g-item--tall" data-full="img/gales-ext-05.jpg"><img src="img/gales-ext-05.jpg" alt="Gales: fachada frontal con ingreso" loading="lazy"></button>
+      <button class="g-item g-item--wide" data-full="img/gales-ext-10.jpg"><img src="img/gales-ext-10.jpg" alt="Gales: vista aérea del edificio y su entorno" loading="lazy"></button>
+    </div>
+
+    <div class="gales__cta">
+      <p>Precios, áreas y disponibilidad con nuestro equipo de ventas.</p>
+      <a class="pb-btn gales__btn" href="#contacto">Solicitar información de Gales</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Otros proyectos ============ -->
+<section class="projects" id="proyectos">
+  <div class="wrap">
+    <span class="pb-eyebrow">nuestros proyectos</span>
+    <h2 class="sec-title">Más proyectos de Probiliar</h2>
+    <p class="sec-lead">Además de Gales, Probiliar ha desarrollado otros proyectos de vivienda en Cuenca.</p>
+
+    <div class="proj-grid">
+      <article class="pb-card proj">
+        <div class="pb-card__media proj__placeholder">
+          <!-- Reemplazar por una foto real: img/santa-clara.jpg -->
+          <div class="ph"><span>Condominio</span><b>Santa Clara</b><small>Fotos próximamente</small></div>
+        </div>
+        <div class="pb-card__body">
+          <h3 class="pb-card__title">Condominio Santa Clara</h3>
+          <p class="pb-card__meta">Cuenca, Ecuador</p>
+          <a class="proj__link" href="#contacto">Pedir información →</a>
+        </div>
+      </article>
+
+      <article class="pb-card proj proj--next">
+        <div class="pb-card__body">
+          <span class="pb-eyebrow">próximamente</span>
+          <h3 class="pb-card__title">Nuevos proyectos</h3>
+          <p class="pb-card__meta">Déjanos tus datos y te avisamos cuando lancemos nuestro próximo proyecto.</p>
+          <a class="pb-btn pb-btn--outline" href="#contacto">Quiero que me avisen</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Nosotros ============ -->
+<section class="about" id="nosotros">
+  <div class="wrap about__grid">
+    <div>
+      <span class="pb-eyebrow">nosotros</span>
+      <h2 class="sec-title">Construimos hogares en Cuenca</h2>
+      <p>Probiliar es una inmobiliaria y constructora cuencana. Diseñamos, construimos y vendemos proyectos de vivienda cuidando la arquitectura, la luz natural y los espacios verdes.</p>
+      <p>Te acompañamos desde la primera visita hasta la entrega de tu departamento.</p>
+    </div>
+    <ul class="about__pillars">
+      <li><b>Diseñamos</b><span>Arquitectura que aprovecha la luz y el verde.</span></li>
+      <li><b>Construimos</b><span>Obra propia, con seguimiento en cada etapa.</span></li>
+      <li><b>Acompañamos</b><span>Asesoría cercana durante la compra.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Contacto ============ -->
+<section class="contact" id="contacto">
+  <div class="wrap contact__grid">
+    <div>
+      <span class="pb-eyebrow contact__eyebrow">contacto</span>
+      <h2 class="sec-title contact__title">Agenda una visita</h2>
+      <p>Escríbenos y un asesor te contactará con información de precios, áreas y disponibilidad.</p>
+      <ul class="contact__list">
+        <li><b>Ubicación</b> Cuenca, Ecuador</li>
+        <!-- Completar con los datos reales de Probiliar -->
+        <li><b>Teléfono / WhatsApp</b> <span class="todo">[por completar]</span></li>
+        <li><b>Correo</b> <span class="todo">[por completar]</span></li>
+      </ul>
+    </div>
+    <form class="contact__form" id="form-contacto" novalidate>
+      <div class="pb-field"><label class="pb-label" for="f-nombre">Nombre</label><input class="pb-input" id="f-nombre" name="nombre" autocomplete="name" required></div>
+      <div class="pb-field"><label class="pb-label" for="f-tel">Teléfono</label><input class="pb-input" id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder="09 999 9999" required></div>
+      <div class="pb-field"><label class="pb-label" for="f-mail">Correo</label><input class="pb-input" id="f-mail" name="correo" type="email" autocomplete="email"></div>
+      <div class="pb-field"><label class="pb-label" for="f-proy">Proyecto de interés</label>
+        <select class="pb-input" id="f-proy" name="proyecto"><option>Edificio Gales</option><option>Condominio Santa Clara</option><option>Próximos proyectos</option></select></div>
+      <div class="pb-field"><label class="pb-label" for="f-msg">Mensaje</label><textarea class="pb-input" id="f-msg" name="mensaje" rows="3"></textarea></div>
+      <button class="pb-btn pb-btn--primary" type="submit">Quiero información</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="img/logo-probiliar.png" alt="Probiliar" class="footer__logo" width="140">
+      <p>Inmobiliaria y constructora · Cuenca, Ecuador</p>
+    </div>
+    <nav class="footer__nav"><a href="#gales">Edificio Gales</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+    <p class="footer__legal">Imágenes referenciales. © <span id="year">2026</span> Probiliar.</p>
+  </div>
+</footer>
+
+<!-- Visor de imágenes -->
+<dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada">
+  <button class="lightbox__close" aria-label="Cerrar">×</button>
+  <button class="lightbox__nav lightbox__prev" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="lightbox__nav lightbox__next" aria-label="Siguiente">›</button>
+</dialog>
+
+<script src="main.js"></script>
+</body>
+</html>
