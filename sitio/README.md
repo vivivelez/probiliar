@@ -2,15 +2,8 @@
 
 Sitio estático (HTML + CSS + JS). Páginas: `index.html` (inicio) y `gales.html` (Edificio Gales).
 
-**Para verlo en tu PC con el visor 3D**: el navegador no deja cargar el modelo desde un archivo abierto con doble clic.
-Abre una terminal en esta carpeta y ejecuta `python -m http.server 8000`, luego entra a http://localhost:8000.
-(Sin modelo, o abriendo el archivo directo, el sitio se ve igual pero el visor muestra una imagen.)
-
-## Modelo 3D de Gales (visor de gales.html)
-Los navegadores no leen `.blend`. Hay que exportar desde Blender a glTF binario:
-1. En Blender: **File > Export > glTF 2.0 (.glb/.gltf)**, formato **glTF Binary (.glb)**.
-2. Marca "Apply Modifiers"; en Compression activa **Draco** si el archivo pasa de ~30 MB.
-3. Guarda el archivo como `sitio/modelo/gales.glb` (crear la carpeta `modelo`). El visor lo carga solo.
+**Para verlo en tu PC**: abre una terminal en esta carpeta y ejecuta `python -m http.server 8000`, luego entra a http://localhost:8000.
+(El recorrido 3D se retiró del sitio; los modelos 3D siguen en `modelos-3d/` solo para generar plantas e imágenes.)
 
 ## Portada de Gales y plantas por piso
 La portada de `gales.html` es la foto `V. EXTERIOR 02` (`img/gales-portada-*.jpg`). Encima hay un SVG con una zona por piso
@@ -21,7 +14,7 @@ Las plantas (`img/plantas/planta-*.jpg`) son vistas desde arriba del modelo de B
 
 ## Datos de los departamentos
 Se editan al inicio de `gales.js` (lista `DEPS`): metraje, habitaciones, baños, parqueaderos, costo y
-la imagen del plano (`plano: "img/planos/dep-203.jpg"`). Lo que está en `null` se muestra como "Por confirmar".
+la imagen del plano (`plano: "img/planos/dep-204.png"`). Lo que está en `null` se muestra como "Por confirmar".
 
 ## WhatsApp (Agendar cita)
 No hay formulario: todos los botones con `data-wa` abren WhatsApp al +593 99 738 8587 con un mensaje listo.

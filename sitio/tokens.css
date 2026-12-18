@@ -4,7 +4,7 @@
    Colores oficiales: #3e8233 (verde) · #9ac220 (verde lima) · #010101 (negro)
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito+Sans:wght@400;600;700;900&family=Cormorant+Garamond:wght@500;600&display=swap");
 
 :root {
   /* ---------- Colores de marca (oficiales) ---------- */
@@ -194,6 +194,7 @@ h1, h2, h3, .pb-display {
 .pb-badge {
   display: inline-block; font-family: var(--font-display); font-size: var(--fs-xs); font-weight: var(--fw-bold);
   padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
 }
 .pb-badge--preventa     { background: var(--pb-lime-500); color: var(--pb-black); }
 .pb-badge--construccion { background: var(--pb-green-500); color: var(--pb-white); }

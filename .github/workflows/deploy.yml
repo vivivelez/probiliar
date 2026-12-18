@@ -1,0 +1,44 @@
+# Publica la carpeta sitio/ en GitHub Pages (probiliar.com.ec) en cada push a main.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sitio/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch: # permite publicar a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/configure-pages@v6
+
+      - name: Preparar archivos a publicar
+        run: |
+          mkdir -p _site
+          rsync -a --exclude 'README.md' --exclude 'captura-*.png' sitio/ _site/
+          echo "probiliar.com.ec" > _site/CNAME
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

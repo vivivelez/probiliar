@@ -57,7 +57,13 @@
   const fab = $('.fab');
   const contact = $('#contacto');
   if (fab && contact) {
-    new IntersectionObserver(en => fab.classList.toggle('fab--hide', en[0].isIntersecting), { threshold: 0.15 }).observe(contact);
+    const visibles = new Set();
+    const io2 = new IntersectionObserver(en => {
+      en.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target));
+      fab.classList.toggle('fab--hide', visibles.size > 0);
+    }, { threshold: 0.15 });
+    io2.observe(contact);
+    const foot = $('.site-footer'); if (foot) io2.observe(foot);
   }
 
   // Animación al hacer scroll
@@ -68,5 +74,4 @@
   }), { threshold: 0.12 });
   els.forEach(el => io.observe(el));
 
-  $('#year').textContent = new Date().getFullYear();
 })();
