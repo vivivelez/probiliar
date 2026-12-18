@@ -66,8 +66,8 @@
 .pst2 { fill: #e7e5df; }
 .pst__t { font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; fill: #7a766b; }
 .pz { cursor: pointer; outline: none; }
-.pz polygon { fill: rgba(62,130,51,.30); stroke: #3e8233; stroke-width: 4; transition: fill var(--dur-fast); }
-.pz:hover polygon, .pz:focus-visible polygon { fill: rgba(62,130,51,.5); }
+.pz polygon { fill: transparent; stroke: #3e8233; stroke-width: 4; transition: fill var(--dur-fast); }
+.pz:hover polygon, .pz:focus-visible polygon { fill: rgba(62,130,51,.14); }
 .pz__tag rect { fill: #cfe5c7; stroke: #3e8233; stroke-width: 3; }
 .pz__n { font-family: var(--font-display); font-size: 42px; font-weight: 800; text-anchor: middle; fill: #010101; }
 .pz__s { font-family: var(--font-display); font-size: 27px; font-weight: 700; text-anchor: middle; fill: #010101; }
@@ -131,7 +131,7 @@
 .plano { background: var(--pb-white); }
 .modal__note--plan { margin-top: var(--space-2); }
 .pplan image { mix-blend-mode: multiply; }
-.pz--no { cursor: default; }
+.pz--no { cursor: default; pointer-events: none; }
 .pz--no polygon { fill: rgba(192,48,48,.30); stroke: #c03030; }
 .pz--no .pz__tag rect { fill: #f2cccc; stroke: #c03030; }
 .pz--no .pz__s { fill: #010101; }

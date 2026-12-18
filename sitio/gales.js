@@ -88,8 +88,8 @@
       const vend = VENDIDOS[id] || {};
       Object.keys(vend).forEach(u => {
         const pts = vend[u], cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
-        z += `<g class="pz pz--no" aria-label="Departamento ${u}, no disponible"><polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
-          <g class="pz__tag" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><rect x="-128" y="-46" width="256" height="92" rx="6"/><text y="-6" class="pz__n">${u}</text><text y="30" class="pz__s">No disponible</text></g></g>`;
+        z += `<g class="pz pz--no" aria-label="Departamento ${u}, vendido"><polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
+          <g class="pz__tag" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><rect x="-104" y="-46" width="208" height="92" rx="6"/><text y="-6" class="pz__n">${u}</text><text y="30" class="pz__s">Vendido</text></g></g>`;
       });
       pbody.innerHTML = `<svg class="pplan" style="aspect-ratio:${W + 200} / ${H + 100}" viewBox="-100 0 ${W + 200} ${H + 100}" role="img" aria-label="Planta ${esc(p.nombre.toLowerCase())} del Edificio Gales, vista desde arriba">
         <path class="pst" d="${street}"/>
