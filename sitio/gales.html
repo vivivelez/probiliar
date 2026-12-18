@@ -94,8 +94,8 @@
 </section>
 
 <!-- ============ Avance de obra (feed de Instagram) ============ -->
-<!-- Para activarla, escribe el usuario de Instagram (sin @) en data-ig-user. Mientras esté vacío, la sección se mantiene oculta. -->
-<section class="gales obra" id="avance-obra" data-ig-user="probiliar" hidden>
+<!-- Feed: pega en data-behold el ID de tu feed de Behold (behold.so, https://feeds.behold.so/<ID>). Mientras esté vacío solo se muestra el botón de Instagram. -->
+<section class="gales obra" id="avance-obra" data-ig-user="probiliar" data-behold="j47JS02GcXsRRSaooYLf">
   <div class="wrap">
     <h2 class="gales__sub">Avance de obra</h2>
     <p class="gales__lead">Mira cómo avanza Gales. Subimos los videos de la obra en nuestro Instagram.</p>
@@ -151,18 +151,24 @@
 
 </main>
 <script>
-// Feed de Instagram (embed oficial del perfil, muestra las últimas publicaciones y videos).
+// Feed de Instagram como cuadrícula propia (datos de un feed JSON de Behold). Sin ID, solo queda el botón "Síguenos".
 (function () {
   var s = document.getElementById('avance-obra');
-  var u = s && (s.dataset.igUser || '').replace(/^@/, '').trim();
-  if (!u) return;
-  s.hidden = false;
-  document.getElementById('obra-link').href = 'https://www.instagram.com/' + encodeURIComponent(u) + '/';
-  var f = document.createElement('iframe');
-  f.src = 'https://www.instagram.com/' + encodeURIComponent(u) + '/embed';
-  f.title = 'Últimas publicaciones de Instagram de @' + u;
-  f.loading = 'lazy'; f.setAttribute('scrolling', 'yes'); f.allowFullscreen = true;
-  document.getElementById('obra-feed').appendChild(f);
+  if (!s) return;
+  var u = (s.dataset.igUser || '').replace(/^@/, '').trim();
+  var id = (s.dataset.behold || '').trim();
+  var link = document.getElementById('obra-link'), feed = document.getElementById('obra-feed');
+  if (u) link.href = 'https://www.instagram.com/' + encodeURIComponent(u) + '/';
+  if (!id) { feed.hidden = true; return; }
+  fetch('https://feeds.behold.so/' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) {
+    var posts = (d.posts || []).slice(0, 8);
+    if (!posts.length) { feed.hidden = true; return; }
+    feed.innerHTML = posts.map(function (p) {
+      var img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl || '';
+      var vid = p.mediaType === 'VIDEO';
+      return '<a class="obra__post" href="' + p.permalink + '" target="_blank" rel="noopener" aria-label="' + (vid ? 'Ver video' : 'Ver publicación') + ' en Instagram"><img src="' + img + '" alt="" loading="lazy">' + (vid ? '<span class="obra__play" aria-hidden="true"></span>' : '') + '</a>';
+    }).join('');
+  }).catch(function () { feed.hidden = true; });
 })();
 </script>
 <script>

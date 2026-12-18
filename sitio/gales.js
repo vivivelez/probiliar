@@ -50,6 +50,8 @@
     p4: { '402': [[889,1014],[1405,1014],[1405,1470],[889,1470]] },
     p5: { '502': [[889,1014],[1405,1014],[1405,1470],[889,1470]] }
   };
+  // Departamentos NO disponibles (vendidos): se marcan en rojo en la planta. Posición aproximada, ajustable.
+  const VENDIDOS = { p2: { '203': [[247,253],[627,253],[627,720],[247,720]] } };
   // Diagonal de la fachada (inicio y fin, como fracción de la imagen) para dibujar la Av. Paseo 3 de Noviembre
   const DIAG = { p2: [[.155, .473], [.625, .982]] }, DIAG0 = [[.024, .394], [.61, .975]];
   const SPECS = [['Metraje', 'area'], ['Habitaciones', 'habitaciones'], ['Baños', 'banos'], ['Bodega', 'bodegas'], ['Parqueaderos', 'parqueaderos'], ['Balcón', 'balcon'], ['Precio', 'costo']];
@@ -82,6 +84,12 @@
         z += `<g class="pz" data-dep="${u}" tabindex="0" role="button" aria-label="Departamento ${u}, disponible. Ver detalle">
           <polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
           <g class="pz__tag" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><rect x="-104" y="-46" width="208" height="92" rx="6"/><text y="-6" class="pz__n">${u}</text><text y="30" class="pz__s">Disponible</text></g></g>`;
+      });
+      const vend = VENDIDOS[id] || {};
+      Object.keys(vend).forEach(u => {
+        const pts = vend[u], cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
+        z += `<g class="pz pz--no" aria-label="Departamento ${u}, no disponible"><polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
+          <g class="pz__tag" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><rect x="-128" y="-46" width="256" height="92" rx="6"/><text y="-6" class="pz__n">${u}</text><text y="30" class="pz__s">No disponible</text></g></g>`;
       });
       pbody.innerHTML = `<svg class="pplan" style="aspect-ratio:${W + 200} / ${H + 100}" viewBox="-100 0 ${W + 200} ${H + 100}" role="img" aria-label="Planta ${esc(p.nombre.toLowerCase())} del Edificio Gales, vista desde arriba">
         <path class="pst" d="${street}"/>
