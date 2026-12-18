@@ -132,6 +132,26 @@
 .modal__note--plan { margin-top: var(--space-2); }
 .pplan image { mix-blend-mode: multiply; }
 
+/* Modal de departamento: más compacto y fino */
+.modal__panel { width: min(900px, 94vw); max-height: 86vh; padding: var(--space-5); border-radius: var(--radius-md); scrollbar-width: thin; scrollbar-color: var(--pb-green-500) transparent; }
+.modal__panel::-webkit-scrollbar { width: 6px; }
+.modal__panel::-webkit-scrollbar-track { background: transparent; margin-block: var(--space-3); }
+.modal__panel::-webkit-scrollbar-thumb { background: var(--pb-green-500); border-radius: 999px; }
+.modal__panel::-webkit-scrollbar-thumb:hover { background: var(--pb-green-700); }
+.modal__close { width: 36px; height: 36px; font-size: 22px; margin: -4px -4px 0 0; }
+.modal__grid { gap: var(--space-5); }
+.carousel__btn { width: 36px; height: 36px; font-size: 22px; }
+.modal__info h3 { font-size: var(--fs-3xl); margin-bottom: var(--space-3); }
+.modal__h { font-size: var(--fs-md, 1rem); margin: var(--space-4) 0 var(--space-2); }
+.specs { margin-bottom: var(--space-4); font-size: var(--fs-sm); }
+.specs > div { padding: .4rem 0; }
+.modal__note { margin-bottom: var(--space-3); }
+.modal__panel { padding-top: var(--space-4); }
+.modal__close { position: absolute; top: 8px; right: 8px; float: none; margin: 0; width: 32px; height: 32px; font-size: 20px; }
+.modal__info .modal__eyebrow { margin-top: var(--space-2); }
+.modal__info .pb-btn { padding: .55rem 1rem; font-size: var(--fs-sm); min-height: 0; }
+.modal__info h3 { margin-top: 0; }
+
 .ubic { padding: var(--space-9) 0; background: var(--pb-stone-100); }
 .ubic__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-7); align-items: center; }
 .ubic__btn { margin-top: var(--space-4); display: inline-block; }
