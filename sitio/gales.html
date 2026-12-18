@@ -93,6 +93,17 @@
   </div>
 </section>
 
+<!-- ============ Avance de obra (feed de Instagram) ============ -->
+<!-- Para activarla, escribe el usuario de Instagram (sin @) en data-ig-user. Mientras esté vacío, la sección se mantiene oculta. -->
+<section class="gales obra" id="avance-obra" data-ig-user="probiliar" hidden>
+  <div class="wrap">
+    <h2 class="gales__sub">Avance de obra</h2>
+    <p class="gales__lead">Mira cómo avanza Gales. Subimos los videos de la obra en nuestro Instagram.</p>
+    <div class="obra__feed" id="obra-feed"></div>
+    <a class="pb-btn obra__btn" id="obra-link" href="#" target="_blank" rel="noopener">Síguenos en Instagram</a>
+  </div>
+</section>
+
 <!-- ============ Contacto ============ -->
 <section class="contact" id="contacto">
   <div class="wrap contact__grid">
@@ -118,9 +129,9 @@
     <div>
       <h2 class="sec-title contact__title">Ubicación</h2>
       <p>Edificio Gales, en la esquina de la <b>Av. Paseo 3 de Noviembre</b> y la <b>Calle Los Pinos</b>, a orillas del río Tomebamba. Cuenca, Ecuador.</p>
-      <a class="pb-btn ubic__btn" href="https://www.google.com/maps/search/?api=1&amp;query=Edificio+Gales,+Av.+Paseo+3+de+Noviembre+y+Calle+Los+Pinos,+Cuenca,+Ecuador" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      <a class="pb-btn ubic__btn" href="https://www.google.com/maps/search/?api=1&amp;query=-2.8933195703125802,-79.02626864322214" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
-    <div class="ubic__map" id="ubic-map" data-embed="https://www.google.com/maps?q=Edificio+Gales,+Av.+Paseo+3+de+Noviembre+y+Calle+Los+Pinos,+Cuenca,+Ecuador&amp;z=17&amp;output=embed">
+    <div class="ubic__map" id="ubic-map" data-embed="https://www.google.com/maps?q=-2.8933195703125802,-79.02626864322214&amp;z=17&amp;output=embed">
       <svg class="ubic__svg" viewBox="0 0 640 380" role="img" aria-label="Esquema de ubicación: Edificio Gales en la Av. Paseo 3 de Noviembre y Calle Los Pinos, junto al río Tomebamba">
         <rect width="640" height="380" fill="#eceae3"/>
         <path d="M-20 70 C140 40 260 120 420 90 S600 40 660 60 L660 130 C600 110 520 150 420 160 S160 110 -20 140Z" fill="#bcd6e6"/>
@@ -133,12 +144,27 @@
         <g transform="translate(330 215)"><path d="M0 0c-14-18-22-26-22-38a22 22 0 0 1 44 0c0 12-8 20-22 38z" fill="#c03030" stroke="#fff" stroke-width="3"/><circle cy="-38" r="8" fill="#fff"/></g>
         <text x="330" y="305" text-anchor="middle" class="ubic__t ubic__t--b">Edificio Gales</text>
       </svg>
-      <a class="ubic__hit" href="https://www.google.com/maps/search/?api=1&amp;query=Edificio+Gales,+Av.+Paseo+3+de+Noviembre+y+Calle+Los+Pinos,+Cuenca,+Ecuador" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps"></a>
+      <a class="ubic__hit" href="https://www.google.com/maps/search/?api=1&amp;query=-2.8933195703125802,-79.02626864322214" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps"></a>
     </div>
   </div>
 </section>
 
 </main>
+<script>
+// Feed de Instagram (embed oficial del perfil, muestra las últimas publicaciones y videos).
+(function () {
+  var s = document.getElementById('avance-obra');
+  var u = s && (s.dataset.igUser || '').replace(/^@/, '').trim();
+  if (!u) return;
+  s.hidden = false;
+  document.getElementById('obra-link').href = 'https://www.instagram.com/' + encodeURIComponent(u) + '/';
+  var f = document.createElement('iframe');
+  f.src = 'https://www.instagram.com/' + encodeURIComponent(u) + '/embed';
+  f.title = 'Últimas publicaciones de Instagram de @' + u;
+  f.loading = 'lazy'; f.setAttribute('scrolling', 'yes'); f.allowFullscreen = true;
+  document.getElementById('obra-feed').appendChild(f);
+})();
+</script>
 <script>
 // Mapa de Google interactivo en el sitio publicado. En la vista previa (marco aislado, que bloquea iframes) se queda el esquema.
 (function () {

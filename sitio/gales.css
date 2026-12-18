@@ -179,3 +179,7 @@
   .piso-btn { min-height: 28px; padding: .2rem .5rem; font-size: var(--fs-xs); }
   #departamentos { padding-top: var(--space-5); padding-bottom: var(--space-6); }
 }
+.obra { padding-top: calc(var(--section-pad) / 2); }
+.obra__feed { max-width: none; width: 100%; margin: var(--space-4) 0 0; background: #fff; border-radius: 4px; overflow: hidden; }
+.obra__feed iframe { display: block; width: 100%; height: 360px; border: 0; }
+.obra__btn { display: block; width: fit-content; margin: var(--space-4) auto 0; padding: .8rem 1.4rem; background: var(--pb-lime-500, #9ac220); color: #010101; border-radius: 4px; font-family: var(--font-display); font-weight: 700; text-decoration: none; }
