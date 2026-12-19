@@ -3,12 +3,12 @@
   // Los datos deben coincidir con DEPS de gales.js (misma fuente: lista de Roberto, 18-dic). Al vender uno, quítalo de ambos.
 (function () {
   const DEPS = [
-    { id: '204', n: 'Departamento 204', img: 'img/dep204.jpg', area: '148,69 m²', hab: 2, banos: '2,5', costo: '$238.384' },
-    { id: '205', n: 'Suite 205', img: 'img/dep205.jpg', area: '74,13 m²', hab: 1, banos: '1,5', costo: '$115.358' },
-    { id: '302', n: 'Departamento 302', plan: true, area: '83,43 m²', hab: 1, banos: '1,5', costo: '$129.161' },
-    { id: '402', n: 'Departamento 402', plan: true, area: '184,84 m²', hab: 2, banos: '2,5', costo: '$257.350' },
-    { id: '502', n: 'Departamento 502', plan: true, area: '158,77 m²', hab: 2, banos: '2,5', costo: '$251.396' },
-    { id: '202', n: 'Suite 202', plan: true, area: '83,10 m²', hab: 1, banos: '1,5', costo: '$129.366' }
+    { id: '204', n: 'Departamento 204', img: 'img/dep204.jpg', area: '148,69 m²', hab: 2, banos: '2,5' },
+    { id: '205', n: 'Suite 205', img: 'img/dep205.jpg', area: '74,13 m²', hab: 1, banos: '1,5' },
+    { id: '302', n: 'Departamento 302', plan: true, area: '83,43 m²', hab: 1, banos: '1,5' },
+    { id: '402', n: 'Departamento 402', plan: true, area: '184,84 m²', hab: 2, banos: '2,5' },
+    { id: '502', n: 'Departamento 502', plan: true, area: '158,77 m²', hab: 2, banos: '2,5' },
+    { id: '202', n: 'Suite 202', plan: true, area: '83,10 m²', hab: 1, banos: '1,5' }
   ];
   const track = document.getElementById('dcar-track');
   if (!track) return;

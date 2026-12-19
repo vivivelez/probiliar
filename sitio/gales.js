@@ -6,24 +6,24 @@
      DATOS DE LOS DEPARTAMENTOS: editar aquí.
      Los valores en null se muestran como "Por confirmar".
      Metraje y habitaciones salen de los planos PDF (202, 204, 205, 302, 402, 502).
-       area: "85 m²"   habitaciones: 3   banos: 2   parqueaderos: 1   costo: "$ 120.000"
+       area: "85 m²"   habitaciones: 3   banos: 2   parqueaderos: 1
        plano: "img/planos/dep-204.png"  (imagen del plano; si es null se muestra un aviso)
      ------------------------------------------------------------------ */
   const DEPS = [
     { id: '202', nombre: 'Suite 202', card: 'img/planos/dep-202-thumb.jpg', soloPlano: true, fotos: [],
-      area: '83,10 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, costo: '$129.366', plano: 'img/planos/dep-202.png' },
+      area: '83,10 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-202.png' },
     { id: '204', nombre: 'Departamento 204', card: 'img/dep204.jpg',
       fotos: [['img/gales-dep204-social.jpg', 'Área social'], ['img/gales-dep204-cocina.jpg', 'Cocina y comedor'], ['img/gales-dep204-master.jpg', 'Habitación máster']],
-      area: '148,69 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 1, balcon: '17,85 m²', costo: '$238.384', plano: 'img/planos/dep-204.png' },
+      area: '148,69 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 1, balcon: '17,85 m²', plano: 'img/planos/dep-204.png' },
     { id: '205', nombre: 'Suite 205', card: 'img/dep205.jpg',
       fotos: [['img/gales-dep205-social.jpg', 'Área social']],
-      area: '74,13 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: '3,86 m²', costo: '$115.358', plano: 'img/planos/dep-205.png' },
+      area: '74,13 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: '3,86 m²', plano: 'img/planos/dep-205.png' },
     { id: '302', nombre: 'Departamento 302', card: 'img/planos/dep-302-thumb.jpg', soloPlano: true, fotos: [],
-      area: '83,43 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, costo: '$129.161', plano: 'img/planos/dep-302.png' },
+      area: '83,43 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-302.png' },
     { id: '402', nombre: 'Departamento 402', card: 'img/planos/dep-402-thumb.jpg', soloPlano: true, fotos: [],
-      area: '184,84 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', costo: '$257.350', plano: 'img/planos/dep-402.png' },
+      area: '184,84 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-402.png' },
     { id: '502', nombre: 'Departamento 502', card: 'img/planos/dep-502-thumb.jpg', soloPlano: true, fotos: [],
-      area: '158,77 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', costo: '$251.396', plano: 'img/planos/dep-502.png' }
+      area: '158,77 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-502.png' }
   ];
   /* ------------------------------------------------------------------
      PLANTAS POR PISO (portada): un botón por piso abre su planta vista desde arriba.
@@ -54,7 +54,7 @@
   const VENDIDOS = { p2: { '203': [[247,253],[627,253],[627,720],[247,720]] } };
   // Diagonal de la fachada (inicio y fin, como fracción de la imagen) para dibujar la Av. Paseo 3 de Noviembre
   const DIAG = { p2: [[.155, .473], [.625, .982]] }, DIAG0 = [[.024, .394], [.61, .975]];
-  const SPECS = [['Metraje', 'area'], ['Habitaciones', 'habitaciones'], ['Baños', 'banos'], ['Bodega', 'bodegas'], ['Parqueaderos', 'parqueaderos'], ['Balcón', 'balcon'], ['Precio', 'costo']];
+  const SPECS = [['Metraje', 'area'], ['Habitaciones', 'habitaciones'], ['Baños', 'banos'], ['Bodega', 'bodegas'], ['Parqueaderos', 'parqueaderos'], ['Balcón', 'balcon']];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // Botones de piso + modal con solo la planta
