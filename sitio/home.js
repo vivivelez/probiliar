@@ -45,4 +45,20 @@
   n.addEventListener('click', () => t.scrollBy({ left: t.clientWidth, behavior: 'smooth' }));
   t.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
   sync();
+  // Lámina de distribución: clic para verla grande y poder leer el texto
+  const plan = t.querySelector('.sgal__plan');
+  if (plan) {
+    plan.title = 'Clic para ampliar';
+    plan.addEventListener('click', () => {
+      const o = document.createElement('div');
+      o.className = 'zoomov';
+      o.innerHTML = '<button type="button" class="zoomov__x" aria-label="Cerrar">×</button><img src="' + plan.getAttribute('src') + '" alt="Distribución de plantas">';
+      const close = () => { o.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', esc); };
+      const esc = e => { if (e.key === 'Escape') close(); };
+      o.addEventListener('click', e => { if (e.target.tagName !== 'IMG') close(); });
+      document.addEventListener('keydown', esc);
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(o);
+    });
+  }
 })();

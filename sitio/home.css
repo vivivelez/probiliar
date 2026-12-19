@@ -32,9 +32,16 @@
 .sgal__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
 .sgal__btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--pb-black); font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .sgal__btn:disabled { opacity: .4; cursor: default; }
+/* Marco 4:3 para que la foto principal (con su frase) se vea completa */
+.proj .pb-card__media { aspect-ratio: 4 / 3; }
+/* La lámina vertical de distribución se ve completa, sin recortar */
+.sgal__track img.sgal__plan { object-fit: contain; background: #fafafa; cursor: zoom-in; }
+.zoomov { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88); overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 2.5rem 1rem 1rem; }
+.zoomov img { width: min(1100px, 100%); height: auto; display: block; background: #fafafa; border-radius: 6px; cursor: default; }
+.zoomov__x { position: fixed; top: .6rem; right: .8rem; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: #000; font-size: 1.5rem; line-height: 1; cursor: pointer; z-index: 1001; }
 .sgal__prev { left: var(--space-3); } .sgal__next { right: var(--space-3); }
 .proj__sold { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-sm); letter-spacing: .08em; text-transform: uppercase; color: var(--pb-green-700); }
 .proj .pb-card__meta { margin-bottom: var(--space-1); }
 .proj__sold { font-weight: 800; display: block; }
 .projects .sec-title { color: var(--color-brand); }
-.proj__sold { font-family: var(--font-body); font-weight: 900; }
+.proj__sold { font-family: var(--font-body); font-weight: 900; font-size: var(--fs-lg, 1.25rem); }
