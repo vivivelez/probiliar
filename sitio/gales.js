@@ -43,17 +43,48 @@
   // los que no están en DEPS se muestran como vendidos (rojo). Al vender uno, bórralo de DEPS y déjalo aquí.
   // Zonas de los departamentos disponibles sobre cada planta (px de la imagen de la planta). Ajustables.
   const ZONAS = {
-    p2: { '202': [[700,260],[1447,260],[1447,400],[773,400],[773,533],[700,533]],
-          '204': [[420,713],[980,740],[980,1247],[736,1247],[420,920]],
-          '205': [[1033,793],[1447,793],[1447,1087],[1033,1087]] },
-    p3: { '302': [[563,49],[1408,49],[1408,318],[1150,318],[1150,245],[563,245]] },
+    // P2: posiciones tomadas del plano oficial (260616 EDIFICIO GALES DEPs 200) y calzadas sobre la planta
+    // P2 usa el plano oficial tal cual (imagen del PDF recortada), con sus habitaciones y espacios
+    p2: { '202': [[776,44],[1608,44],[1608,210],[1339,210],[1339,225],[776,225]],
+          '204': [[463,563],[1083,563],[1083,1151],[826,1151],[826,939],[657,939],[657,795],[463,795]],
+          '205': [[1151,648],[1608,648],[1608,976],[1151,976]] },
+    // P3: posiciones tomadas del plano oficial (260513 EDIFICIO GALES DEPs 300)
+    p3: { '302': [[776,44],[1608,44],[1608,210],[1339,210],[1339,225],[776,225]] },
     p4: { '402': [[889,1014],[1405,1014],[1405,1470],[889,1470]] },
     p5: { '502': [[889,1014],[1405,1014],[1405,1470],[889,1470]] }
   };
   // Departamentos NO disponibles (vendidos): se marcan en rojo en la planta. Posición aproximada, ajustable.
-  const VENDIDOS = { p2: { '203': [[247,253],[627,253],[627,720],[247,720]] } };
+  // Centro visual de un departamento: el punto interior mas alejado de los bordes (las formas no son convexas)
+  const centro = pts => {
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const st = Math.max(4, Math.min(x1 - x0, y1 - y0) / 50);
+    const dentro = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    const dist = (x, y) => { let m = 1e9; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[j], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; let t = l ? ((x - a[0]) * dx + (y - a[1]) * dy) / l : 0; t = Math.max(0, Math.min(1, t)); m = Math.min(m, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy)); } return m; };
+    let best = [(x0 + x1) / 2, (y0 + y1) / 2], bd = -1;
+    for (let x = x0; x <= x1; x += st) for (let y = y0; y <= y1; y += st) if (dentro(x, y)) { const d = dist(x, y); if (d > bd) { bd = d; best = [x, y]; } }
+    return best;
+  };
+  const VENDIDOS = { p2: {
+    '201': [[263,44],[770,44],[770,388],[707,388],[707,557],[263,557]],
+    '203': [[1339,213],[1596,213],[1596,444],[1546,444],[1546,638],[1151,638],[1151,457],[1339,457]],
+    '206': [[1089,982],[1608,982],[1608,1420],[1333,1420],[1089,1370]] },
+  p3: {
+    '301': [[263,44],[770,44],[770,388],[707,388],[707,557],[263,557]],
+    '303': [[1339,213],[1596,213],[1596,444],[1546,444],[1546,638],[1151,638],[1151,457],[1339,457]],
+    '304': [[463,563],[1083,563],[1083,1151],[826,1151],[826,939],[657,939],[657,795],[463,795]],
+    '305': [[1151,648],[1608,648],[1608,976],[1151,976]],
+    '306': [[1089,982],[1608,982],[1608,1420],[1333,1420],[1089,1370]] },
+  // P6: posiciones tomadas del plano oficial (260616 EDIFICIO GALES DEPs 600)
+  p6: {
+    '602': [[181,19],[1483,19],[1483,219],[1164,219],[1164,242],[632,242],[632,394],[726,394],[726,532],[1064,532],[1064,738],[457,738],[457,591],[307,591],[307,432],[206,432],[206,232],[181,232]],
+    '601': [[1164,219],[1483,219],[1483,1320],[1164,1320],[1164,1195],[945,1195],[945,1045],[770,1045],[770,889],[626,889],[626,738],[1064,738],[1064,532],[1164,532]] },
+  // P7, P8 y P9: piso completo vendido (sin plano por departamento todavia): un solo bloque rojo con el piso
+  p7: { 'Piso 7': [[30,44],[1008,30],[1198,46],[1199,1090],[1176,1207],[783,1206],[157,582],[31,452]] },
+  p8: { 'Piso 8': [[1080,1052],[744,1051],[32,339],[31,51],[656,30],[912,30],[1101,45],[1102,779]] },
+  p9: { 'Piso 9': [[927,910],[655,909],[31,279],[30,52],[503,30],[760,30],[948,45],[949,779]] } };
   // Diagonal de la fachada (inicio y fin, como fracción de la imagen) para dibujar la Av. Paseo 3 de Noviembre
-  const DIAG = { p2: [[.155, .473], [.625, .982]] }, DIAG0 = [[.024, .394], [.61, .975]];
+  const DIAG = { p2: [[.160, .383], [.663, .967]], p3: [[.160, .383], [.663, .967]], p6: [[.019, .378], [.620, .991]] }, DIAG0 = [[.024, .394], [.61, .975]];
   const SPECS = [['Metraje', 'area'], ['Habitaciones', 'habitaciones'], ['Baños', 'banos'], ['Bodega', 'bodegas'], ['Parqueaderos', 'parqueaderos'], ['Balcón', 'balcon']];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -80,15 +111,15 @@
       const zonas = ZONAS[id] || {};
       Object.keys(zonas).forEach(u => {
         const d = DEPS.find(x => x.id === u); if (!d) return;
-        const pts = zonas[u], cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
+        const pts = zonas[u], [cx, cy] = centro(pts);
         z += `<g class="pz" data-dep="${u}" tabindex="0" role="button" aria-label="Departamento ${u}, disponible. Ver detalle">
           <polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
           <g class="pz__tag" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><rect x="-104" y="-46" width="208" height="92" rx="6"/><text y="-6" class="pz__n">${u}</text><text y="30" class="pz__s">Disponible</text></g></g>`;
       });
       const vend = VENDIDOS[id] || {};
       Object.keys(vend).forEach(u => {
-        const pts = vend[u], cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
-        z += `<g class="pz pz--no" aria-label="Departamento ${u}, vendido"><polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
+        const pts = vend[u], [cx, cy] = centro(pts);
+        z += `<g class="pz pz--no" aria-label="${/^\d+$/.test(u) ? 'Departamento ' : ''}${u}, vendido"><polygon points="${pts.map(q => q.join(',')).join(' ')}"/>
           <g class="pz__tag" transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><rect x="-104" y="-46" width="208" height="92" rx="6"/><text y="-6" class="pz__n">${u}</text><text y="30" class="pz__s">Vendido</text></g></g>`;
       });
       pbody.innerHTML = `<svg class="pplan" style="aspect-ratio:${W + 200} / ${H + 100}" viewBox="-100 0 ${W + 200} ${H + 100}" role="img" aria-label="Planta ${esc(p.nombre.toLowerCase())} del Edificio Gales, vista desde arriba">

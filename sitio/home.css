@@ -44,4 +44,5 @@
 .proj .pb-card__meta { margin-bottom: var(--space-1); }
 .proj__sold { font-weight: 800; display: block; }
 .projects .sec-title { color: var(--color-brand); }
-.proj__sold { font-family: var(--font-body); font-weight: 900; font-size: var(--fs-lg, 1.25rem); }
+.proj__sold { font-family: var(--font-body); font-weight: 900; font-size: 1.6rem; }
+.proj__units { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); letter-spacing: .12em; text-transform: uppercase; color: var(--pb-stone-600, #57534e); margin-bottom: var(--space-1); }
