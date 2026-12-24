@@ -10,7 +10,8 @@
        plano: "img/planos/dep-204.png"  (imagen del plano; si es null se muestra un aviso)
      ------------------------------------------------------------------ */
   const DEPS = [
-    { id: '202', nombre: 'Suite 202', card: 'img/planos/dep-202-thumb.jpg', soloPlano: true, fotos: [],
+    { id: '202', nombre: 'Suite 202', card: 'img/dep202.jpg',
+      fotos: [['img/gales-dep202-social.jpg', 'Área social'], ['img/gales-dep202-hab.jpg', 'Habitación']],
       area: '83,10 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-202.png' },
     { id: '204', nombre: 'Departamento 204', card: 'img/dep204.jpg',
       fotos: [['img/gales-dep204-social.jpg', 'Área social'], ['img/gales-dep204-cocina.jpg', 'Cocina y comedor'], ['img/gales-dep204-master.jpg', 'Habitación máster']],
@@ -18,11 +19,14 @@
     { id: '205', nombre: 'Suite 205', card: 'img/dep205.jpg',
       fotos: [['img/gales-dep205-social.jpg', 'Área social']],
       area: '74,13 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: '3,86 m²', plano: 'img/planos/dep-205.png' },
-    { id: '302', nombre: 'Departamento 302', card: 'img/planos/dep-302-thumb.jpg', soloPlano: true, fotos: [],
+    { id: '302', nombre: 'Departamento 302', card: 'img/dep302.jpg',
+      fotos: [['img/gales-dep302-social.jpg', 'Área social'], ['img/gales-dep302-hab.jpg', 'Habitación']],
       area: '83,43 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-302.png' },
-    { id: '402', nombre: 'Departamento 402', card: 'img/planos/dep-402-thumb.jpg', soloPlano: true, fotos: [],
+    { id: '402', nombre: 'Departamento 402', card: 'img/dep402.jpg',
+      fotos: [['img/gales-dep402-social.jpg', 'Área social']],
       area: '184,84 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-402.png' },
-    { id: '502', nombre: 'Departamento 502', card: 'img/planos/dep-502-thumb.jpg', soloPlano: true, fotos: [],
+    { id: '502', nombre: 'Departamento 502', card: 'img/dep402.jpg',
+      fotos: [['img/gales-dep402-social.jpg', 'Área social']],
       area: '158,77 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-502.png' }
   ];
   /* ------------------------------------------------------------------
