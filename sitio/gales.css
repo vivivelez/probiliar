@@ -193,4 +193,13 @@
 .obra__play { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(1,1,1,.55); }
 .obra__play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 @media (max-width: 700px) { .obra__feed { grid-template-columns: repeat(2, 1fr); } }
+.obra__video { margin: var(--space-4) auto 0; max-width: 380px; }
+.obra__vbtn { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #1c1c1c; cursor: pointer; }
+.obra__vbtn img { display: block; width: 100%; height: auto; transition: transform .35s ease, opacity .2s; }
+.obra__vbtn:hover img, .obra__vbtn:focus-visible img { transform: scale(1.03); opacity: .9; }
+.obra__vbtn:focus-visible { outline: 3px solid var(--pb-lime-500, #9ac220); outline-offset: 3px; }
+.obra__video video { display: block; width: 100%; max-height: 80vh; border-radius: 6px; background: #000; }
+.obra__video figcaption { margin-top: .6rem; text-align: center; font-size: .95rem; }
+.obra__video figcaption b { display: block; font-family: var(--font-display); }
+.obra__video figcaption span { opacity: .7; }
 .obra__btn { display: block; width: fit-content; margin: var(--space-4) auto 0; padding: .8rem 1.4rem; background: var(--pb-lime-500, #9ac220); color: #010101; border-radius: 4px; font-family: var(--font-display); font-weight: 700; text-decoration: none; }

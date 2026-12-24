@@ -99,6 +99,13 @@
   <div class="wrap">
     <h2 class="gales__sub">Avance de obra</h2>
     <p class="gales__lead">Mira cómo avanza Gales. Subimos los videos de la obra en nuestro Instagram.</p>
+    <!-- Video destacado. Para reproducirlo aquí: pon en data-src la ruta del archivo (ej. img/avance-fundicion-losa.mp4). Mientras esté vacío, abre Instagram. -->
+    <figure class="obra__video" id="obra-video" data-src="" data-ig="https://www.instagram.com/probiliar/">
+      <button type="button" class="obra__vbtn" aria-label="Ver video: Fundición de losa, Edificio Gales, 18 de noviembre de 2026">
+        <img src="img/avance-fundicion-losa.jpg" alt="Fundición de losa del Edificio Gales, 18 de noviembre de 2026" width="720" height="816" loading="lazy">
+      </button>
+      <figcaption><b>Fundición de losa</b><span>18 de noviembre de 2026</span></figcaption>
+    </figure>
     <div class="obra__feed" id="obra-feed"></div>
     <a class="pb-btn obra__btn" id="obra-link" href="#" target="_blank" rel="noopener">Síguenos en Instagram</a>
   </div>
@@ -150,6 +157,21 @@
 </section>
 
 </main>
+<script>
+// Video destacado de Avance de obra: reproduce el archivo si hay data-src; si no, abre Instagram.
+(function () {
+  var f = document.getElementById('obra-video');
+  if (!f) return;
+  f.querySelector('.obra__vbtn').addEventListener('click', function () {
+    var src = (f.dataset.src || '').trim();
+    if (!src) { window.open(f.dataset.ig, '_blank', 'noopener'); return; }
+    var v = document.createElement('video');
+    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.poster = f.querySelector('img').src;
+    this.replaceWith(v);
+  });
+})();
+</script>
 <script>
 // Feed de Instagram como cuadrícula propia (datos de un feed JSON de Behold). Sin ID, solo queda el botón "Síguenos".
 (function () {
