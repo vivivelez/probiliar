@@ -1,0 +1,8 @@
+/* Probiliar · selector de idioma ES/EN en la barra de navegación */
+.nav-wrap > .nav { margin-left: auto; }
+.lang-switch { display: inline-flex; align-items: center; margin-left: var(--space-5); padding: .3rem .75rem; border: 1px solid currentColor; border-radius: var(--radius-pill); background: transparent; color: var(--pb-white); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs); letter-spacing: .12em; line-height: 1; cursor: pointer; text-shadow: 0 1px 8px rgba(1,1,1,.35); transition: color var(--dur-fast), background var(--dur-fast); }
+.lang-switch:hover { color: var(--pb-lime-400); }
+.lang-switch:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.site-header.scrolled .lang-switch, .site-header.menu-open .lang-switch { color: var(--pb-black); text-shadow: none; }
+.site-header.scrolled .lang-switch:hover, .site-header.menu-open .lang-switch:hover { color: var(--pb-green-500); }
+@media (max-width: 820px) { .lang-switch { order: 1; margin-left: auto; margin-right: var(--space-2); } .nav-wrap > .nav-toggle { order: 2; } }

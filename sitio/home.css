@@ -45,4 +45,6 @@
 .proj__sold { font-weight: 800; display: block; }
 .projects .sec-title { color: var(--color-brand); }
 .proj__sold { font-family: var(--font-body); font-weight: 900; font-size: 1.6rem; }
+.proj--next .pb-eyebrow { display: block; font-size: 1.75rem; letter-spacing: .08em; text-transform: none; line-height: 1.2; }
+.proj--next .pb-eyebrow::first-letter { text-transform: uppercase; }
 .proj__units { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); letter-spacing: .12em; text-transform: uppercase; color: var(--pb-stone-600, #57534e); margin-bottom: var(--space-1); }
