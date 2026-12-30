@@ -30,7 +30,7 @@
     'Foto anterior': 'Previous photo', 'Foto siguiente': 'Next photo',
     'próximamente': 'coming soon', 'Nuevos proyectos': 'New projects',
     'Déjanos tus datos y te avisamos cuando lancemos nuestro próximo proyecto.': "Leave us your details and we'll let you know when we launch our next project.",
-    'Quiero más información': 'I want more information',
+    'Deseo más información': 'I want more information',
     'Hola, quiero que me avisen de los próximos proyectos de Probiliar.': "Hello, I'd like to be notified about Probiliar's upcoming projects.",
     '100% vendido': '100% sold',
     // Nosotros

@@ -47,4 +47,9 @@
 .proj__sold { font-family: var(--font-body); font-weight: 900; font-size: 1.6rem; }
 .proj--next .pb-eyebrow { display: block; font-size: 1.75rem; letter-spacing: .08em; text-transform: none; line-height: 1.2; }
 .proj--next .pb-eyebrow::first-letter { text-transform: uppercase; }
+.proj--next .pb-card__title { margin: var(--space-5) 0; }
+.proj--next .pb-card__meta { margin-bottom: var(--space-6); }
+.proj--next .pb-card__body { flex: 1; }
+.proj--next .pb-btn { font-family: var(--font-body); font-weight: 900; font-size: 1rem; text-transform: uppercase; justify-content: center; text-align: center; padding-inline: .875rem; display: flex; width: fit-content; margin-inline: auto; }
+html[lang="en"] .proj--next .pb-btn { font-size: .9375rem; padding-inline: .75rem; }
 .proj__units { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-sm); letter-spacing: .12em; text-transform: uppercase; color: var(--pb-stone-600, #57534e); margin-bottom: var(--space-1); }
