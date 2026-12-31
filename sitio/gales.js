@@ -19,9 +19,6 @@
     { id: '302', nombre: 'Suite 302', card: 'img/dep302.jpg',
       fotos: [['img/gales-dep302-social.jpg', 'Área social'], ['img/gales-dep302-hab.jpg', 'Habitación']],
       area: '83,43 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-302.png' },
-    { id: '204', nombre: 'Departamento 204', card: 'img/dep204.jpg',
-      fotos: [['img/gales-dep204-social.jpg', 'Área social'], ['img/gales-dep204-cocina.jpg', 'Cocina y comedor'], ['img/gales-dep204-master.jpg', 'Habitación máster']],
-      area: '148,69 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 1, balcon: '17,85 m²', plano: 'img/planos/dep-204.png' },
     { id: '402', nombre: 'Departamento 402', card: 'img/dep402.jpg',
       fotos: [['img/gales-dep402-social.jpg', 'Área social']],
       area: '184,84 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-402.png' },
@@ -50,7 +47,6 @@
     // P2: posiciones tomadas del plano oficial (260616 EDIFICIO GALES DEPs 200) y calzadas sobre la planta
     // P2 usa el plano oficial tal cual (imagen del PDF recortada), con sus habitaciones y espacios
     p2: { '202': [[776,44],[1608,44],[1608,210],[1339,210],[1339,225],[776,225]],
-          '204': [[463,563],[1083,563],[1083,1151],[826,1151],[826,939],[657,939],[657,795],[463,795]],
           '205': [[1151,648],[1608,648],[1608,976],[1151,976]] },
     // P3: posiciones tomadas del plano oficial (260513 EDIFICIO GALES DEPs 300)
     p3: { '302': [[776,44],[1608,44],[1608,210],[1339,210],[1339,225],[776,225]] },
@@ -73,6 +69,7 @@
   const VENDIDOS = { p2: {
     '201': [[263,44],[770,44],[770,388],[707,388],[707,557],[263,557]],
     '203': [[1339,213],[1596,213],[1596,444],[1546,444],[1546,638],[1151,638],[1151,457],[1339,457]],
+    '204': [[463,563],[1083,563],[1083,1151],[826,1151],[826,939],[657,939],[657,795],[463,795]],
     '206': [[1089,982],[1608,982],[1608,1420],[1333,1420],[1089,1370]] },
   p3: {
     '301': [[263,44],[770,44],[770,388],[707,388],[707,557],[263,557]],
@@ -315,7 +312,7 @@
   const cita = $('#dm-cita');
   const setCita = d => { cita.setAttribute('data-wa', 'Hola, necesito información del ' + d.nombre + ' del Edificio Gales.'); window.pbWhatsApp(cita); };
 
-  // Enlace directo: gales.html#dep-204 abre el modal de ese departamento
+  // Enlace directo: gales.html#dep-205 abre el modal de ese departamento
   const fromHash = () => {
     const m = location.hash.match(/^#dep-(\d+)$/);
     if (m) open(m[1]);
