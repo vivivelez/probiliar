@@ -3,7 +3,7 @@
   // Los datos deben coincidir con DEPS de gales.js (misma fuente: lista de Roberto, 18-dic). Al vender uno, quítalo de ambos.
 (function () {
   const DEPS = [
-    { id: '202', n: 'Suite 202', img: 'img/dep202.jpg', area: '83,10 m²', hab: 1, banos: '1,5' },
+    { id: '202', n: 'Suite 202', img: 'img/dep202.jpg', area: '83,91 m²', hab: 1, banos: '1,5' },
     { id: '205', n: 'Suite 205', img: 'img/dep205.jpg', area: '74,13 m²', hab: 1, banos: '1,5' },
     { id: '302', n: 'Suite 302', img: 'img/dep302.jpg', area: '83,43 m²', hab: 1, banos: '1,5' },
     { id: '402', n: 'Departamento 402', img: 'img/dep402.jpg', area: '164,84 m²', hab: 2, banos: '2,5' },
