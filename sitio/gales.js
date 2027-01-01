@@ -14,7 +14,7 @@
       fotos: [['img/gales-suite-sala.jpg', 'Sala y cocina'], ['img/gales-dep202-social.jpg', 'Área social'], ['img/gales-dep202-hab.jpg', 'Habitación']],
       area: '83,91 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-202.png' },
     { id: '205', nombre: 'Suite 205', card: 'img/dep205.jpg',
-      fotos: [['img/gales-dep205-social.jpg', 'Área social']],
+      fotos: [['img/gales-dep205-social.jpg', 'Área social'], ['img/gales-dep205-hab.jpg', 'Habitación']],
       area: '74,13 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: '3,86 m²', plano: 'img/planos/dep-205.png' },
     { id: '302', nombre: 'Suite 302', card: 'img/dep302.jpg',
       fotos: [['img/gales-suite-sala.jpg', 'Sala y cocina'], ['img/gales-dep302-social.jpg', 'Área social'], ['img/gales-dep302-hab.jpg', 'Habitación']],
