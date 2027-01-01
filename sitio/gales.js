@@ -21,7 +21,7 @@
       area: '83,43 m²', habitaciones: 1, banos: '1,5', bodegas: 1, parqueaderos: 1, balcon: null, plano: 'img/planos/dep-302.png' },
     { id: '402', nombre: 'Departamento 402', card: 'img/dep402.jpg',
       fotos: [['img/gales-dep402-social.jpg', 'Área social']],
-      area: '184,84 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-402.png' },
+      area: '164,84 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-402.png' },
     { id: '502', nombre: 'Departamento 502', card: 'img/dep402.jpg',
       fotos: [['img/gales-dep402-social.jpg', 'Área social']],
       area: '158,77 m²', habitaciones: 2, banos: '2,5', bodegas: 1, parqueaderos: 2, balcon: '3,28 m²', plano: 'img/planos/dep-502.png' }
