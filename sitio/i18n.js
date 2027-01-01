@@ -81,7 +81,7 @@
     'Fotos de este departamento próximamente': 'Photos of this apartment coming soon',
     'El plano de este departamento estará disponible pronto. Pídelo a un asesor al agendar tu cita.': 'The floor plan for this apartment will be available soon. Ask an advisor when you book your visit.',
     'Imagen ampliada': 'Enlarged image',
-    'Área social': 'Living area', 'Cocina y comedor': 'Kitchen and dining room', 'Habitación máster': 'Master bedroom', 'Habitación': 'Bedroom',
+    'Área social': 'Living area', 'Cocina y comedor': 'Kitchen and dining room', 'Sala y cocina': 'Living room and kitchen', 'Habitación máster': 'Master bedroom', 'Habitación': 'Bedroom',
     'Metraje': 'Area', 'Habitaciones': 'Bedrooms', 'Baños': 'Bathrooms', 'Bodega': 'Storage room', 'Parqueaderos': 'Parking spaces',
     'Balcón': 'Balcony', 'Por confirmar': 'To be confirmed'
   };
